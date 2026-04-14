@@ -13,7 +13,9 @@
 extern int verbose;
 extern int gain;
 
-extern void vor(float V);
+/* Sample callback implemented in vortrack.c - dispatches to the
+   morse ident decoder and either the VOR or localizer decoder. */
+extern void process_sample(float V);
 
 static struct airspy_device *device = NULL;
 
@@ -39,7 +41,7 @@ static int rx_callback(airspy_transfer_t * transfer)
                 idx++;
 
                 if (idx == DOWNSC) {
-                        vor(cabs(D) / (float)DOWNSC / 2048.0);
+                        process_sample(cabs(D) / (float)DOWNSC / 2048.0);
                         idx = 0;
                         D = 0;
                 }

@@ -1,14 +1,19 @@
-CFLAGS=-Ofast -W -D WITH_RTL  -I /usr/local/include/librtlsdr
-LIBS=  -lusb-1.0 -lpthread -L /usr/local/lib -lrtlsdr -lm -lrt 
+CFLAGS = -Ofast -W -D WITH_RTL -I /usr/local/include/librtlsdr
+LIBS   = -lusb-1.0 -lpthread -L /usr/local/lib -lrtlsdr -lm -lrt
 
+BIN       = rtl-sdr-vor-loc-receiver
+OBJS      = vortrack.o vor.o loc.o morse.o rtl.o
+TEST_OBJS = vor.o loc.o morse.o test.o
 
-all: vortrack
+all: $(BIN)
 
-vortrack: rtl.o vor.o vortrack.o
-	$(CC) -o vortrack rtl.o vor.o vortrack.o $(LIBS) $(LDFLAGS)
+$(BIN): $(OBJS)
+	$(CC) -o $(BIN) $(OBJS) $(LIBS) $(LDFLAGS)
 
-test:	vor.o test.o
-	$(CC) -o test vor.o test.o $(LIBS) $(LDFLAGS)
+test: $(TEST_OBJS)
+	$(CC) -o test $(TEST_OBJS) -lm $(LDFLAGS)
+
+$(OBJS) $(TEST_OBJS): vortrack.h
 
 clean:
-	rm -f *.o vortrack
+	rm -f *.o $(BIN) test

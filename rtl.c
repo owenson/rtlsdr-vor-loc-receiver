@@ -39,7 +39,9 @@ extern int ppm;
 extern int verbose;
 extern int gain;
 
-extern void vor(float V);
+/* Sample callback implemented in vortrack.c - dispatches to the
+   morse ident decoder and either the VOR or localizer decoder. */
+extern void process_sample(float V);
 
 static rtlsdr_dev_t *dev = NULL;
 
@@ -145,7 +147,7 @@ static void in_callback(unsigned char *rtlinbuff, unsigned int nread, void *ctx)
 		idx++;
 
 		if (idx == DOWNSC) {
-			vor(cabs(D) / (float)DOWNSC / 128.0);
+			process_sample(cabs(D) / (float)DOWNSC / 128.0);
 			idx = 0;
 			D = 0;
 		}
