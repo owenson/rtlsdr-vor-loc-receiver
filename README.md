@@ -1,5 +1,5 @@
-# vortrack
-A simple VOR receiver
+# vortrack with morse decode
+A simple VOR receiver with decoding the VOR morse ident ident
 git the radial in degree from the VOR.
 
 
