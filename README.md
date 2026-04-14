@@ -1,6 +1,6 @@
 # vortrack with morse decode
-A simple VOR receiver with decoding the VOR morse ident ident
-git the radial in degree from the VOR.
+A simple VOR receiver with decoding of the VOR morse ident
+Prints the radial in degree from the VOR.
 
 
 ## Usage
